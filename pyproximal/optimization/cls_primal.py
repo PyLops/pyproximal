@@ -410,7 +410,9 @@ class ProximalGradient(Solver):
     Different accelerations are provided:
 
     - ``acceleration=None``: :math:`\omega^k = 0`;
-    - ``acceleration=vandenberghe`` [1]_: :math:`\omega^k = k / (k + 3)` for `
+    - ``acceleration=vandenberghe`` [1]_: :math:`\omega^k = k / (k + 3)` (note that
+      this is equivalent to :math:`\omega^k = (k - 1) / (k + 2)`)` when ``k``
+      starts from 1;
     - ``acceleration=fista``: :math:`\omega^k = (t_{k-1}-1)/t_k` where
       :math:`t_k = (1 + \sqrt{1+4t_{k-1}^{2}}) / 2` [2]_
 
