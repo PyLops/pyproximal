@@ -642,12 +642,12 @@ class ProximalGradient(Solver):
             if self.eta == 1.0:
                 x = self.proxg.prox(y - tau * self.proxf.grad(y), epsg * tau)
             else:
-                x = x + self.eta * (
+                x = y + self.eta * (
                     self.proxg.prox(
-                        x - tau * self.proxf.grad(x),
+                        y - tau * self.proxf.grad(y),
                         epsg * tau,
                     )
-                    - x
+                    - y
                 )
         else:
             x, tau = _backtracking(
@@ -661,13 +661,7 @@ class ProximalGradient(Solver):
             )
             self.tau = self.ncp.atleast_1d(self.ncp.asarray(tau, dtype=np.float32))
             if self.eta != 1.0:
-                x = x + self.eta * (
-                    self.proxg.prox(
-                        x - tau * self.proxf.grad(x),
-                        epsg * tau,
-                    )
-                    - x
-                )
+                x = y + self.eta * (x - y)
 
         # update internal parameters for bilinear operator
         if isinstance(self.proxf, BilinearOperator):
