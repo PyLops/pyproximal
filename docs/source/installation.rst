@@ -108,9 +108,14 @@ For that end, we provide a `Makefile` with useful commands for setting up the en
         .. code-block:: bash
 
             >> make dev-install_uv
-        
-        This creates a virtual environment `.venv` that can be activated at 
+
+        This creates a virtual environment `.venv` that can be activated at
         any time with `source .venv/bin/activate` (Linux/macOS).
+
+        To also install the GPU dependencies (``cupy`` and ``numba-cuda``), use
+        ``make dev-install_uvcu12`` (CUDA 12) or ``make dev-install_uvcu13`` (CUDA 13)
+        instead. Note that the ``gpu-cu12`` and ``gpu-cu13`` extras are mutually
+        exclusive and cannot be installed together.
 
 Run tests
 =========

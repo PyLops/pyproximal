@@ -3,7 +3,8 @@ PYTHON := $(shell command -v python3 2> /dev/null || command which python 2> /de
 UV := $(shell command -v uv 2> /dev/null || command which uv 2> /dev/null)
 NOX := $(shell command -v nox 2> /dev/null || command which nox 2> /dev/null)
 
-.PHONY: install_conda dev-install_conda dev-install_conda_arm dev-install_uv
+.PHONY: install_conda dev-install_conda dev-install_conda_arm
+.PHONY: dev-install_uv dev-install_uvcu12 dev-install_uvcu13
 .PHONY: tests tests_uv tests_nox doc doc_uv docupdate docupdate_uv servedoc servedoc_uv
 .PHONY: lint lint_uv typeannot typeannot_uv coverage coverage_uv
 .PHONY: spellcheck spellcheck_uv
@@ -42,8 +43,19 @@ dev-install_conda_arm:
 	conda env create -f environment-dev-arm.yml && source ${CONDA_PREFIX}/etc/profile.d/conda.sh && conda activate pyproximal && pip install -e .
 
 dev-install_uv:
+	# Create virtual environment and install pyproximal in it (editable mode) using uv
 	make uvcheck
-	$(UV) sync --locked --all-extras --all-groups
+	$(UV) sync --locked --extra advanced --all-groups
+
+dev-install_uvcu12:
+	# Create virtual environment and install pyproximal in it (editable mode) using uv with CUDA 12
+	make uvcheck
+	$(UV) sync --locked --extra advanced --extra gpu-cu12 --all-groups
+
+dev-install_uvcu13:
+	# Create virtual environment and install pyproximal in it (editable mode) using uv with CUDA 13
+	make uvcheck
+	$(UV) sync --locked --extra advanced --extra gpu-cu13 --all-groups
 
 tests:
 	make pythoncheck
