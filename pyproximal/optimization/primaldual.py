@@ -213,7 +213,7 @@ def AdaptivePrimalDual(
     alpha : :obj:`float`, optional
         Initial adaptivity level (must be between 0 and 1)
     eta : :obj:`float`, optional
-        Scaling of adaptivity level to be multipled to the current alpha every
+        Scaling of adaptivity level to be multiplied by the current alpha every
         time the norm of the two residuals start to diverge (must be between
         0 and 1)
     s : :obj:`float`, optional

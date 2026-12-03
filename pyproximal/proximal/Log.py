@@ -32,7 +32,7 @@ class Log(ProxOperator):
     :math:`{\mathrm{Log}_{\sigma,\gamma}(1) = \sigma}`, which is suitable also for
     penalizing singular values. Note that when :math:`{\gamma\rightarrow 0}` the
     logarithmic penalty approaches the l1-penalty and when
-    :math:`{\gamma\rightarrow\infty}` it mimicks the :math:`\ell_0`-penalty.
+    :math:`{\gamma\rightarrow\infty}` it mimics the :math:`\ell_0`-penalty.
 
     The proximal operator can be analyzed using the one-dimensional case
 

@@ -97,7 +97,7 @@ proximal algorithms!
 
 ## Project structure
 This repository is organized as follows:
-* **pyproximal**: python library containing various orthogonal projections, proximial operators, and solvers
+* **pyproximal**: python library containing various orthogonal projections, proximal operators, and solvers
 * **pytests**:    set of pytests
 * **testdata**:   sample datasets used in pytests and documentation
 * **docs**:       sphinx documentation
@@ -157,7 +157,7 @@ git clone https://github.com/your_name_here/pyproximal.git
 ### 2. Install PyProximal in a new Conda environment
 To ensure that further development of PyProximal is performed within the same environment (i.e.,
 same dependencies) as that defined by ``environment-dev.yml``/``environment-dev-arm.yml`` files,
-we suggest to work off a new Conda enviroment.
+we suggest to work off a new Conda environment.
 
 The first time you clone the repository run the following command:
 ```
@@ -167,7 +167,7 @@ To ensure that everything has been setup correctly, run tests:
 ```
 make tests
 ```
-Make sure no tests fail, this guarantees that the installation has been successfull.
+Make sure no tests fail, this guarantees that the installation has been successful.
 
 Remember to always activate the conda environment every time you open a new terminal by typing:
 ```

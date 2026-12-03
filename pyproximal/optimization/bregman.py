@@ -74,7 +74,7 @@ def Bregman(
     alpha : :obj:`float`, optional
         Scalar of g function
     niterouter : :obj:`int`, optional
-        Number of iterations of outerloop
+        Number of iterations of outer loop
     warm : :obj:`bool`, optional
         Warm start  - i.e., previous estimate is used
         as starting guess of the current optimization (``True``) or not - i.e.,

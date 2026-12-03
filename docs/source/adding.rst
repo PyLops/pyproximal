@@ -74,8 +74,8 @@ evaluate the functional that our operator implements given an input vector ``x``
 
 We can then move onto writing the *proximal operator* in the method ``prox``.
 Such method is always composed of the inputs (the object itself ``self``, the input vector  ``x``,
-and the scalar coefficience model ``tau``). In this case the code to be added to the forward is very simple,
-as the proximal of the L1 norm is a soft-thresholding to be applied to each element of ``x``. Such a tresholding
+and the scalar coefficient ``tau``). In this case the code to be added to the forward is very simple,
+as the proximal of the L1 norm is a soft-thresholding to be applied to each element of ``x``. Such a thresholding
 could be implemented directly here, but as it may be useful in other cases it is implemented by an external method
 that we call. We finally need to ``return`` the result of this operation:
 

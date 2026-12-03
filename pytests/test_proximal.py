@@ -130,7 +130,7 @@ def test_Orthogonal(par):
 
 
 def test_VStack_nodim():
-    """VStack operator raises error when neiter restr not dim are provided"""
+    """VStack operator raises error when neither restr not dim are provided"""
     with pytest.raises(ValueError, match="Provide either nn or restr"):
         _ = VStack(
             [

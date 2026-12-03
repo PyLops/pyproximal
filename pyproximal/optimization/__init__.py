@@ -13,7 +13,7 @@ operators:
     AcceleratedProximalGradient     Accelerated Proximal gradient algorithm
     AndersonProximalGradient        Proximal gradient algorithm with Anderson acceleration
     GeneralizedProximalGradient     Generalized Proximal gradient algorithm
-    HQS                             Half Quadrating Splitting
+    HQS                             Half Quadratic Splitting
     ADMM                            Alternating Direction Method of Multipliers (ADMM)
     ADMML2                          ADMM with L2 misfit term
     LinearizedADMM                  Linearized ADMM

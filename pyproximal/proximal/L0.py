@@ -31,7 +31,7 @@ def _hardthreshold(x: NDArray, thresh: float) -> NDArray:
     Returns
     -------
     x1 : :obj:`numpy.ndarray`
-        Tresholded vector
+        Thresholded vector
 
     """
     x1 = x.copy()

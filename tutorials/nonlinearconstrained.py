@@ -87,7 +87,7 @@ def contour_rosenbrock(x, y):
     return fig, ax
 
 
-class Rosebrock(pyproximal.proximal.Nonlinear):
+class Rosenbrock(pyproximal.proximal.Nonlinear):
     def setup(self, a=1, b=10, alpha=1.0):
         self.a, self.b = a, b
         self.alpha = alpha
@@ -154,7 +154,7 @@ ind = pyproximal.proximal.Box(lower, upper)
 # We now solve the constrained optimization using the Proximal gradient solver
 
 x0 = np.array([0, 0])
-fnl = Rosebrock(niter=20, x0=x0)
+fnl = Rosenbrock(niter=20, x0=x0)
 fnl.setup(1, 10, alpha=0.02)
 
 xhist = [
@@ -177,7 +177,7 @@ xhist_pg = np.array(xhist)
 # Using the ADMM solver
 
 x0 = np.array([0.0, 0.0])
-fnl = Rosebrock(niter=20, x0=x0, warm=True)
+fnl = Rosenbrock(niter=20, x0=x0, warm=True)
 fnl.setup(1, 10, alpha=0.02)
 
 xhist = [
@@ -192,7 +192,7 @@ xhist_admm = np.array(xhist)
 # And using the Douglas-Rachford Splitting solver
 
 x0 = np.array([0.0, 0.0])
-fnl = Rosebrock(niter=20, x0=x0, warm=True)
+fnl = Rosenbrock(niter=20, x0=x0, warm=True)
 fnl.setup(1, 10, alpha=0.02)
 
 xhist = [
@@ -210,7 +210,7 @@ xhist_dr = np.array(xhist)
 # scipy.
 
 
-class Rosebrock_lbfgs(Rosebrock):
+class Rosenbrock_lbfgs(Rosenbrock):
     def optimize(self):
         def callback(x):
             self.solhist.append(x)
@@ -232,7 +232,7 @@ class Rosebrock_lbfgs(Rosebrock):
 
 
 x0 = np.array([0.0, 0.0])
-fnl = Rosebrock_lbfgs(niter=20, x0=x0, warm=True)
+fnl = Rosenbrock_lbfgs(niter=20, x0=x0, warm=True)
 fnl.setup(1, 10, alpha=0.02)
 
 xhist = [
@@ -247,7 +247,7 @@ xhist_admm_lbfgs = np.array(xhist)
 # And using the Douglas-Rachford Splitting solver
 
 x0 = np.array([0.0, 0.0])
-fnl = Rosebrock_lbfgs(niter=20, x0=x0, warm=True)
+fnl = Rosenbrock_lbfgs(niter=20, x0=x0, warm=True)
 fnl.setup(1, 10, alpha=0.02)
 
 xhist = [

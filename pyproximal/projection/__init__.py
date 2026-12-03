@@ -5,7 +5,7 @@ Orthogonal Projections
 The subpackage projection contains a number of orthogonal projection:
 
     BoxProj	                    Projection onto a Box
-    HyperPlaneBoxProj	        Projection onto an intersection beween a HyperPlane and a Box
+    HyperPlaneBoxProj	        Projection onto an intersection between a HyperPlane and a Box
     SimplexProj	                Projection onto a Simplex
     L0Proj	                    Projection onto an L0 Ball
     L01Proj	                    Projection onto an L1,0 Ball (deprecated)

@@ -82,7 +82,7 @@ class GenericIntersectionProj:
     .. [5] Bauschke, H.H., Combettes, P.L., 2011. Convex Analysis and Monotone
         Operator Theory in Hilbert Spaces, Theorem 29.2, 1st ed, Springer.
         https://doi.org/10.1007/978-1-4419-9467-7
-    .. [6] Bauschke, H.H., Lewis, A.S., 2000. Dykstras algorithm with bregman
+    .. [6] Bauschke, H.H., Lewis, A.S., 2000. Dykstra's algorithm with bregman
         projections: A convergence proof. Optimization 48, 409-427.
         https://doi.org/10.1080/02331930008844513
         https://people.orie.cornell.edu/aslewis/publications/00-dykstras.pdf

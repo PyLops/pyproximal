@@ -18,6 +18,7 @@ dependencies:
   - numba
   - icc_rt
   - pre-commit
+  - cspell
   - autopep8
   - pip:
     - bm4d

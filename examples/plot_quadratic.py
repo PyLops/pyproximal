@@ -21,7 +21,7 @@ import pyproximal
 plt.close("all")
 
 ###############################################################################
-# To start with cosider the most complete case when both :math:`\mathbf{Op}` and
+# To start with consider the most complete case when both :math:`\mathbf{Op}` and
 # :math:`\mathbf{Op}` are non-null.
 x = np.arange(-5, 5, 0.1)
 nx = len(x)

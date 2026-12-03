@@ -518,14 +518,14 @@ class AdaptivePrimalDual(Solver):
 
     Notes
     -----
-    The Adative Primal-dual algorithm shares the the same iterations of the
+    The Adaptive Primal-dual algorithm shares the same iterations of the
     original :func:`pyproximal.optimization.cls_primaldual.PrimalDual` solver.
     The main difference lies in the fact that the step sizes ``tau`` and ``mu``
     are adaptively changed at each iteration leading to faster converge.
 
     Changes are applied by tracking the norm of the primal and dual
-    residuals. When their mutual ratio increases beyond a certain treshold
-    ``delta`` the step lenghts are updated to balance the minimization and
+    residuals. When their mutual ratio increases beyond a certain threshold
+    ``delta`` the step lengths are updated to balance the minimization and
     maximization part of the overall optimization process.
 
     .. [1] T., Goldstein, M., Li, X., Yuan, E., Esser, R., Baraniuk, "Adaptive
@@ -617,7 +617,7 @@ class AdaptivePrimalDual(Solver):
         alpha : :obj:`float`, optional
             Initial adaptivity level (must be between 0 and 1)
         eta : :obj:`float`, optional
-            Scaling of adaptivity level to be multipled to the current alpha every
+            Scaling of adaptivity level to be multiplied by the current alpha every
             time the norm of the two residuals start to diverge (must be between
             0 and 1)
         s : :obj:`float`, optional
@@ -890,7 +890,7 @@ class AdaptivePrimalDual(Solver):
         alpha : :obj:`float`, optional
             Initial adaptivity level (must be between 0 and 1)
         eta : :obj:`float`, optional
-            Scaling of adaptivity level to be multipled to the current alpha every
+            Scaling of adaptivity level to be multiplied by the current alpha every
             time the norm of the two residuals start to diverge (must be between
             0 and 1)
         s : :obj:`float`, optional

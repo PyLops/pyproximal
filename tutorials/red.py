@@ -5,7 +5,7 @@ This is a follow up tutorial to the :ref:`sphx_glr_tutorials_plugandplay.py` tut
 showcasing an competitive technical of the famous Plug-and-Play method called
 Regularization by Denoising (RED).
 
-The Plug-and-Play algorithm leverges a user-defined denoiser in place of the proximal
+The Plug-and-Play algorithm leverages a user-defined denoiser in place of the proximal
 operator of the regularization term in the solution of an inverse problem, ultimately
 acting as an implicit prior; RED, instead, defines an the following
 explicit regularization term

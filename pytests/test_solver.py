@@ -159,7 +159,7 @@ def test_GPG_weights(par):
 @pytest.mark.parametrize("par", [(par1), (par2), (par3)])
 def test_GPG_epsg(par):
     """Check GPG raises error if epsg is a vector with number
-    of elements differring from the number of g functions
+    of elements differing from the number of g functions
     passed to proxgs"""
     with pytest.raises(ValueError, match="must be a scalar or a vector"):
         np.random.seed(0)
@@ -220,7 +220,7 @@ def test_ProximalPoint(par):
     x = np.linspace(-5.0, 5.0, par["m"])
     y = A @ x
 
-    # Proximal point algorithm with quadatic function
+    # Proximal point algorithm with quadratic function
     quad = Quadratic(Op=MatrixMult(A), b=-y, niter=2)
     xpp = ProximalPoint(
         quad, x0=np.zeros_like(x), tau=0.1, niter=1000, tol=0, show=True
@@ -605,7 +605,7 @@ def test_ADMM_ADMML2(par, gfirst):
 
     # Step size
     Aop = Identity(m)
-    L = 1.0  # Lipshitz constant of Aop
+    L = 1.0  # Lipschitz constant of Aop
     tau = 0.99 / L
     eps = 1e-1
 
@@ -651,7 +651,7 @@ def test_ADMM_LinearizedADMM(par):
 
     # Step size
     Aop = Identity(m)
-    L = 1.0  # Lipshitz constant of Aop
+    L = 1.0  # Lipschitz constant of Aop
     tau = 0.99 / L
     mu = 0.99 / L  # optimal mu<=tau/maxeig(Dop^H Dop)
 
@@ -995,7 +995,7 @@ def test_ADMML2_PrimalDual(par, gfirst):
 
     # Step size
     Dop = FirstDerivative(m)
-    L = 4.0  # Lipshitz constant of Dop
+    L = 4.0  # Lipschitz constant of Dop
     eps = 1e-1
 
     # ADMML2
@@ -1056,7 +1056,7 @@ def test_PrimalDual_AdaptivePrimalDual(par):
 
     # Step size
     Dop = FirstDerivative(m)
-    L = 4.0  # Lipshitz constant of Dop
+    L = 4.0  # Lipschitz constant of Dop
     eps = 1e-1
 
     # PD

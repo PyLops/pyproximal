@@ -40,7 +40,7 @@ class RelaxedMumfordShah(ProxOperator):
     Parameters
     ----------
     sigma : :obj:`float` or :obj:`numpy.ndarray` or :obj:`func`, optional
-        Multiplicative coefficient of L2 norm that controls the smoothness of the solutuon.
+        Multiplicative coefficient of L2 norm that controls the smoothness of the solution.
         This can be a constant number, a list of values (for multidimensional inputs, acting
         on the second dimension) or a function that is called passing a counter which keeps
         track of how many times the ``prox`` method has been invoked before and returns a

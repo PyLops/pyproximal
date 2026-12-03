@@ -123,7 +123,7 @@ print("Is x inside?", dykstra_prox(xp))  # xp is inside
 ###############################################################################
 # Note that with an abuse of notation, the same projection
 # can also be performed using :class:`pyproximal.Sum` (i.e., the sum of indicator
-# functions of the projections). Whilst this is possible, we reccomend using
+# functions of the projections). Whilst this is possible, we recommend using
 # :class:`pyproximal.GenericIntersectionProx` when dealing with indicator
 # functions for improved code clarity.
 

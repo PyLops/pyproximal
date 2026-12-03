@@ -6,7 +6,7 @@ KK-spectrum, one is tasked to reconstruct the underline spatial luminosity of an
 this specific case, we will be using an example from `Corona et al., 2019, Enhancing joint reconstruction and
 segmentation with non-convex Bregman iteration`.
 
-We first consider the imaging problem defined by the following cost functuon
+We first consider the imaging problem defined by the following cost function
 
 .. math::
     \argmin_\mathbf{x} \|\mathbf{y}-\mathbf{Ax}\|_2^2 + \alpha TV(\mathbf{x})

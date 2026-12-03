@@ -84,7 +84,7 @@ class Sum(ProxOperator):
         Science and Engineering, Springer, pp. 185-212. Algorithm 10.18.
         https://doi.org/10.1007/978-1-4419-9569-8_10
     .. [2] Bauschke, H.H., Combettes, P.L., 2008. A Dykstra-like algorithm for two
-        monotone operators. Pacific Journal of Pitimization 4, 383-391.
+        monotone operators. Pacific Journal of Optimization 4, 383-391.
         Theorem 3.3.
         http://www.ybook.co.jp/online-p/PJO/vol4/pjov4n3p383.pdf
 
