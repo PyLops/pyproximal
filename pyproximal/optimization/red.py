@@ -108,7 +108,7 @@ def _FixedPoint(
     x0 : :obj:`numpy.ndarray`
         Initial vector
     sigmad : :obj:`float`, optional
-        Strenght of the denoiser
+        Strength of the denoiser
     sigmaOp : :obj:`float`, optional
         Multiplicative coefficient of L2 data-misfit term
     sigma : :obj:`float` or :obj:`func`, optional
@@ -200,7 +200,7 @@ def RED(
 
     Here :math:`f(\mathbf{x})` is a function that has a known gradient or
     proximal operator, whilst :math:`g_{\sigma_d}(\mathbf{x})` is a denoiser
-    acting on a noisy signal with noise strenght equal to `\sigma_d`.
+    acting on a noisy signal with noise strength equal to `\sigma_d`.
 
     Parameters
     ----------

@@ -69,7 +69,7 @@ class L2(ProxOperator):
         Use ``numpy``, ``scipy``, or ``factorize`` when dealing with explicit
         operators. The former two rely on dense solvers from either library,
         whilst the last computes a factorization of the matrix to invert and
-        avoids to do so unless the :math:`\tau` or :math:`\sigma` paramets
+        avoids to do so unless the :math:`\tau` or :math:`\sigma` parameters
         have changed. Choose ``densesolver=None`` when using PyLops versions
         earlier than v1.18.1 or v2.0.0
     **kwargs_solver : :obj:`dict`, optional
@@ -95,7 +95,7 @@ class L2(ProxOperator):
     start via the ``x0`` input parameter.
 
     Note that alternatively the proximal operator can be computed solving the following
-    augumented system of equations (instead of its normal equations as shown above):
+    augmented system of equations (instead of its normal equations as shown above):
 
     .. math::
 

@@ -6,7 +6,7 @@
 Users are welcome to create new solvers and add them to the PyProximal library.
 
 In this tutorial, we will go through the key steps in the definition of a solver, using a
-sligthly simplified version of :py:class:`pyproximal.optimization.cls_primal.ProximalGradient`
+slightly simplified version of :py:class:`pyproximal.optimization.cls_primal.ProximalGradient`
 as an example.
 
 .. note::

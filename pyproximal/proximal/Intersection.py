@@ -20,9 +20,9 @@ class Intersection(ProxOperator):
     niter : :obj:`int`, optional
         Number of iterations
     tol : :obj:`float`, optional
-        Toleance of update
+        Tolerance of update
     call : :obj:`bool`, optional
-        Evalutate call method (``True``) or not (``False``)
+        Evaluate call method (``True``) or not (``False``)
 
     Notes
     -----

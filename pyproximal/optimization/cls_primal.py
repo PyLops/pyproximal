@@ -575,7 +575,7 @@ class ProximalGradient(Solver):
         x = x0.copy()
         y = x.copy()
 
-        # for accelaration
+        # for acceleration
         self.t = 1.0
 
         # create variables to track the objective function and iterations
@@ -1063,7 +1063,7 @@ class AndersonProximalGradient(Solver):
         ----------
         x : :obj:`numpy.ndarray`
             Current model vector to be updated by a step of the
-            Andersonproximal gradient algorithm
+            Anderson proximal gradient algorithm
         y : :obj:`numpy.ndarray`
             Additional model vector to be updated by a step of the
             Anderson proximal gradient algorithm
@@ -1453,7 +1453,7 @@ class GeneralizedProximalGradient(Solver):
         else:
             if self.epsg.size != len(proxgs):
                 msg = (
-                    "epgs must be a scalar or a vector of size "
+                    "epsg must be a scalar or a vector of size "
                     "equal to the number of g functions, "
                     f"provided {self.epsg.size} instead"
                 )
@@ -1472,7 +1472,7 @@ class GeneralizedProximalGradient(Solver):
         y = x.copy()
         self.zs = [x.copy() for _ in range(len(proxgs))]
 
-        # for accelaration
+        # for acceleration
         self.t = 1.0
 
         # create variables to track the objective function and iterations
@@ -1752,7 +1752,7 @@ class HQS(Solver):
     the domain of ``f`` while ``z`` is guaranteed to belong to the domain of ``g``.
     Depending on the problem either of the two may be the best solution.
 
-    .. [1] D., Geman, and C., Yang, "Nonlinear image recovery with halfquadratic
+    .. [1] D., Geman, and C., Yang, "Nonlinear image recovery with half-quadratic
          regularization", IEEE Transactions on Image Processing,
          4, 7, pp. 932-946, 1995.
 
@@ -1874,7 +1874,7 @@ class HQS(Solver):
         # initialize solver
         x, z = _x0z0_init(x0, z0)
 
-        # for accelaration
+        # for acceleration
         self.t = 1.0
 
         # create variables to track the objective function and iterations
@@ -2288,10 +2288,10 @@ class ADMM(Solver):
         ----------
         x : :obj:`numpy.ndarray`
             Current model vector to be updated by a step of the
-            ADDM algorithm
+            ADMM algorithm
         z : :obj:`numpy.ndarray`
             Additional model vector to be updated by a step of the
-            ADDM algorithm
+            ADMM algorithm
         show : :obj:`bool`, optional
             Display iteration log
 
@@ -2348,10 +2348,10 @@ class ADMM(Solver):
         ----------
         x : :obj:`numpy.ndarray`
             Current model vector to be updated by multiple steps of
-            the ADDM algorithm
+            the ADMM algorithm
         z : :obj:`numpy.ndarray`
             Additional model vector to be updated by multiple steps of
-            the ADDM algorithm
+            the ADMM algorithm
         niter : :obj:`int`, optional
             Number of iterations. Can be set to ``None`` if already
             provided in the setup call
@@ -2680,7 +2680,7 @@ class ADMML2(Solver):
             Ax = self.A @ x
             z = self.proxg.prox(Ax + self.u, self.tau)
 
-            # solve augumented system
+            # solve augmented system
             x = regularized_inversion(
                 self.Op,
                 self.b,
@@ -2697,7 +2697,7 @@ class ADMML2(Solver):
                 **kwargs_solver,
             )[0]
         else:
-            # solve augumented system
+            # solve augmented system
             x = regularized_inversion(
                 self.Op,
                 self.b,
@@ -2754,10 +2754,10 @@ class ADMML2(Solver):
         ----------
         x : :obj:`numpy.ndarray`
             Current model vector to be updated by multiple steps of
-            the ADDML2 algorithm
+            the ADMML2 algorithm
         z : :obj:`numpy.ndarray`
             Additional model vector to be updated by multiple steps of
-            the ADDML2 algorithm
+            the ADMML2 algorithm
         niter : :obj:`int`, optional
             Number of iterations. Can be set to ``None`` if already
             provided in the setup call
@@ -3131,10 +3131,10 @@ class LinearizedADMM(Solver):
         ----------
         x : :obj:`numpy.ndarray`
             Current model vector to be updated by multiple steps of
-            the LinearizedADDM algorithm
+            the LinearizedADMM algorithm
         z : :obj:`numpy.ndarray`
             Additional model vector to be updated by multiple steps of
-            the LinearizedADDM algorithm
+            the LinearizedADMM algorithm
         niter : :obj:`int`, optional
             Number of iterations. Can be set to ``None`` if already
             provided in the setup call

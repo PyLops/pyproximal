@@ -15,7 +15,7 @@ class _Denoise(ProxOperator):
     denoiser : :obj:`func`
         Denoiser (must be a function with two inputs, the first is the signal
         to be denoised, the second is the `tau` constant of the y-update in
-        the PnP optimization, which should be interpreted as the strenght of
+        the PnP optimization, which should be interpreted as the strength of
         the denoiser)
     dims : :obj:`tuple`
         Dimensions used to reshape the vector ``x`` in the ``prox`` method
@@ -83,7 +83,7 @@ def PlugAndPlay(
     solver : :func:`pyproximal.optimization.primal` or :func:`pyproximal.optimization.primaldual`
         Solver of choice
     kwargs_solver : :obj:`dict`
-        Additonal parameters required by the selected solver
+        Additional parameters required by the selected solver
 
     Returns
     -------
@@ -124,7 +124,7 @@ def PlugAndPlay(
        "Plug-and-Play priors for model based reconstruction",
        IEEE. 2013.
 
-    .. [2] Meinhardt, T., Moeller, M, Hazirbas, C., and Cremer, D.
+    .. [2] Meinhardt, T., Moeller, M, Hazirbas, C., and Cremers, D.
        "Learning Proximal Operators: Using Denoising Networks for Regularizing Inverse Imaging Problems",
        arXiv. 2017.
 

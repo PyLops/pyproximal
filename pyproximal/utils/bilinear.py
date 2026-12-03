@@ -25,13 +25,13 @@ class BilinearOperator(ABC):
 
     Three additional methods (``updatex``, ``updatey``, and ``updatexy``) are
     provided to update either the :math:`\mathbf{x}` and :math:`\mathbf{y}`
-    internal variables (or both). It is user responsability to choose when to
+    internal variables (or both). It is user responsibility to choose when to
     invoke such methods (i.e., when to update the internal variables).
 
     Notes
     -----
     A bilinear operator is defined as a differentiable nonlinear function
-    :math:`H(x,y)` that is linear in each of its components indipendently,
+    :math:`H(x,y)` that is linear in each of its components independently,
     i.e, :math:`\mathbf{H_x}(y)\mathbf{x}` and :math:`\mathbf{H_y}(y)\mathbf{x}`.
 
     """
@@ -189,7 +189,7 @@ class LowRankFactorizedMatrix(BilinearOperator):
                 "Since n=m, this method"
                 "cannot distinguish automatically"
                 "between _matvecx and _matvecy. "
-                "Explicitely call either of those two methods."
+                "Explicitly call either of those two methods."
             )
             raise NotImplementedError(msg)
 

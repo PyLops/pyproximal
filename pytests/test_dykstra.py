@@ -80,7 +80,7 @@ def test_GenericIntersectionProx(par: dict[str, Any]) -> None:
         [box, eucl, half_space],
     ]
     for proj in projections:
-        # different torelance for float32 and float64
+        # different tolerance for float32 and float64
         tol = float(np.finfo(par["dtype"]).resolution) * 10.0  # pylint: disable=no-member
 
         d = GenericIntersectionProx(proj, tol=tol, niter=1000)

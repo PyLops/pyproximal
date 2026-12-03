@@ -1,4 +1,4 @@
-.. _changlog:
+.. _changelog:
 
 |:newspaper_roll:| Changelog
 ############################

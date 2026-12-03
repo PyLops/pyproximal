@@ -52,7 +52,7 @@ Ready to contribute?
     ```
     Now you can make your changes locally.
 
-3. When you're done making changes, check that your code follows the guidelines for [Implementing new operators](https://pyproximal.readthedocs.io/en/stable/adding.html) and that old and new tests pass succesfully:
+3. When you're done making changes, check that your code follows the guidelines for [Implementing new operators](https://pyproximal.readthedocs.io/en/stable/adding.html) and that old and new tests pass successfully:
     ```
     make tests
     ```

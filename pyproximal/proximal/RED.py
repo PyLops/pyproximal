@@ -16,7 +16,7 @@ class _Denoise:
     ----------
     denoiser : :obj:`func`
         Denoiser (must be a function with two inputs, the first is the signal
-        to be denoised, the second is the strenght of the denoiser `sigma`)
+        to be denoised, the second is the strength of the denoiser `sigma`)
     dims : :obj:`tuple`
         Dimensions used to reshape the vector ``x`` in the ``prox`` method
         prior to calling the ``denoiser``
@@ -55,7 +55,7 @@ class RED(ProxOperator):
     sigma : :obj:`float`, optional
         Multiplicative coefficient of RED term
     sigmad : :obj:`float` or :obj:`func`, optional
-        Strenght of the denoiser. This can be a constant number or a function
+        Strength of the denoiser. This can be a constant number or a function
         that is called passing a counter which keeps track of how many
         times the ``grad`` or ``prox`` methods has been invoked before and
         returns a scalar (or a list of) ``sigma`` to be used
@@ -67,7 +67,7 @@ class RED(ProxOperator):
         Warm start (``True``) or not (``False``). Uses estimate from previous
         call of ``prox`` method.
     call : :obj:`bool`, optional
-        Evalutate call method (``True``) or not (``False``)
+        Evaluate call method (``True``) or not (``False``)
 
     Notes
     -----

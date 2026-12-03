@@ -6,6 +6,7 @@ NOX := $(shell command -v nox 2> /dev/null || command which nox 2> /dev/null)
 .PHONY: install_conda dev-install_conda dev-install_conda_arm dev-install_uv
 .PHONY: tests tests_uv tests_nox doc doc_uv docupdate docupdate_uv servedoc servedoc_uv
 .PHONY: lint lint_uv typeannot typeannot_uv coverage coverage_uv
+.PHONY: spellcheck spellcheck_uv
 
 pipcheck:
 ifndef PIP
@@ -89,6 +90,16 @@ lint:
 lint_uv:
 	make uvcheck
 	$(UV) run ruff check docs/source examples/ pyproximal/ pytests/ tutorials/
+
+spellcheck:
+	# Run cspell spell checker on all tracked files (via pre-commit)
+	make pythoncheck
+	pre-commit run cspell --all-files
+
+spellcheck_uv:
+	# Run cspell spell checker on all tracked files (via pre-commit) using uv
+	make uvcheck
+	$(UV) run pre-commit run cspell --all-files
 
 typeannot:
 	mypy pyproximal/

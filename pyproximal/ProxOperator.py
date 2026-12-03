@@ -282,7 +282,7 @@ class ProxOperator:
         Parameters
         ----------
         g : :obj:`pyproximal.proximal.ProxOperator`
-            Rigth operator
+            Right operator
 
         Notes
         -----

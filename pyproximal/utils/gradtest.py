@@ -66,7 +66,7 @@ def gradtest_proximal(
     Notes
     -----
     A gradient-test is mathematical tool used in the development of numerical
-    nonliner operators.
+    nonlinear operators.
 
     More specifically, a correct implementation of the gradient for
     a nonlinear operator should verify the following *equality*

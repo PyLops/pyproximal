@@ -2,7 +2,7 @@ r"""
 Deblending
 ==========
 This is the continuation of the ``deblending`` tutorial in PyLops, where a novel approach
-to deblending using a hard-data constraint is implementent [1]_.
+to deblending using a hard-data constraint is implemented [1]_.
 
 In other words, we aim to solve the following problem:
 

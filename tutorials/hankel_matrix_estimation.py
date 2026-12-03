@@ -56,7 +56,7 @@ for _ in range(n_signal):
 
 ###############################################################################
 # Note that the rank of the corresponding Hankel matrix is twice the number of
-# sinusoidals, since each term can be expressed by two complex exponentials.
+# sinusoids, since each term can be expressed by two complex exponentials.
 r0 = 2 * n_signal
 
 # Create the corresponding Hankel matrix

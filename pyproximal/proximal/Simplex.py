@@ -242,7 +242,7 @@ def Simplex(
     xtol : :obj:`float`, optional
         Solution absolute tolerance in bisection
     call : :obj:`bool`, optional
-        Evalutate call method (``True``) or not (``False``)
+        Evaluate call method (``True``) or not (``False``)
     engine : :obj:`str`, optional
         Engine used for simplex computation (``numpy``, ``numba``or ``cuda``).
 
