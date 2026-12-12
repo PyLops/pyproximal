@@ -331,7 +331,7 @@ def test_PG_GPG(par):
         show=True,
     )
 
-    assert_array_almost_equal(xpg, xgpg, decimal=2)
+    assert_array_almost_equal(xpg, xgpg, decimal=8)
 
 
 @pytest.mark.parametrize("par", [(par1), (par2), (par3)])
