@@ -387,8 +387,8 @@ class ProximalGradient(Solver):
 
         \mathbf{x}^{k+1} = \mathbf{y}^k + \eta (\prox_{\tau^k \epsilon g}(\mathbf{y}^k -
         \tau^k \nabla f(\mathbf{y}^k)) - \mathbf{y}^k) \\
-        \mathbf{y}^{k+1} = \mathbf{x}^k + \omega^k
-        (\mathbf{x}^k - \mathbf{x}^{k-1})
+        \mathbf{y}^{k+1} = \mathbf{x}^{k+1} + \omega^k
+        (\mathbf{x}^{k+1} - \mathbf{x}^k)
 
     where at each iteration :math:`\tau^k` can be estimated by back-tracking
     as follows:
@@ -1321,12 +1321,22 @@ class GeneralizedProximalGradient(Solver):
     .. math::
         \text{for } j=1,\cdots,n, \\
         ~~~~\mathbf z_j^{k+1} = \mathbf z_j^{k} + \eta
-        \left[prox_{\frac{\tau^k \epsilon_j}{w_j} g_j}\left(2 \mathbf{x}^{k} - \mathbf{z}_j^{k}
-        - \tau^k \sum_{i=1}^n \nabla f_i(\mathbf{x}^{k})\right) - \mathbf{x}^{k} \right] \\
+        \left[prox_{\frac{\tau^k \epsilon_j}{w_j} g_j}\left(2 \mathbf{y}^{k} - \mathbf{z}_j^{k}
+        - \tau^k \sum_{i=1}^n \nabla f_i(\mathbf{y}^{k})\right) - \mathbf{y}^{k} \right] \\
         \mathbf{x}^{k+1} = \sum_{j=1}^n w_j \mathbf z_j^{k+1} \\
+        \mathbf{y}^{k+1} = \mathbf{x}^{k+1} + \omega^k (\mathbf{x}^{k+1} - \mathbf{x}^{k}) \\
+        \mathbf z_j^{k+1} = \mathbf z_j^{k+1} + \omega^k (\mathbf{x}^{k+1} - \mathbf{x}^{k}) \\
 
     where :math:`\sum_{j=1}^n w_j=1`. In the current implementation, :math:`w_j=1/n` when
     not provided.
+
+    The extrapolation parameter :math:`\omega^k` is zero when no acceleration
+    is used (:math:`\mathbf{y}^k=\mathbf{x}^k`), while it follows the ``vandenberghe`` or ``fista``
+    rules described in :class:`pyproximal.optimization.cls_primal.ProximalGradient` otherwise;
+    the auxiliary variables :math:`\mathbf z_j` are shifted by the same amount as :math:`\mathbf{x}`
+    such that :math:`\mathbf{y}^k=\sum_j w_j \mathbf z_j^k`.
+
+    With a single :math:`g` this reduces to :class:`pyproximal.optimization.cls_primal.ProximalGradient`.
 
     .. [1] Raguet, H., Fadili, J. and Peyré, G. "Generalized Forward-Backward Splitting",
        arXiv, 2012.
@@ -1525,7 +1535,7 @@ class GeneralizedProximalGradient(Solver):
         # gradient
         grad = np.zeros_like(x)
         for _, proxf in enumerate(self.proxfs):
-            grad += proxf.grad(x)
+            grad += proxf.grad(y)
 
         # proximal step
         x = np.zeros_like(x)
@@ -1537,7 +1547,7 @@ class GeneralizedProximalGradient(Solver):
             self.zs[i] += self.eta * (ztmp - y)
             x += self.weights[i].item() * self.zs[i]
 
-        # update y
+        # extrapolate y and zs
         if self.acceleration == "vandenberghe":
             omega = self.iiter / (self.iiter + 3)
         elif self.acceleration == "fista":
@@ -1547,6 +1557,8 @@ class GeneralizedProximalGradient(Solver):
         else:
             omega = 0
         y = x + omega * (x - xold)
+        for i in range(len(self.zs)):
+            self.zs[i] += omega * (x - xold)
 
         # tolerance check: break iterations if overall
         # objective does not decrease below tolerance
